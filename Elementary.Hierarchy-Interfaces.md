@@ -40,4 +40,11 @@ Implement this interface if descending along the IHasChildNodes interface is too
 **Example**:
 
     public class Node : IHasChildNodes<Node>, IHasDescendantNodes<Node>
-[
+    {
+       public IEnumerable<TNode> GetDescendants(bool depthFirst, int maxDepth)
+       {
+          // Retrieve nodes data from storage to memory
+          // and traverse them in memory...
+          return RetrieveNodesFromnStorage(this,depth:maxDepth).Descendants();
+       }
+    }
