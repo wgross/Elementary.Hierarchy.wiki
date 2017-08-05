@@ -1,0 +1,43 @@
+# IHasChildNodes
+
+Implement this interface to tell a traversal algorithm how to descend into a hierarchy (move away from the root node).  
+**Example:**
+
+    public class Node : IHasChildNodes<Node>
+    {
+      private readonly Node[] _childNodes;
+
+      public IEnumerable<NOde> ChildNodes => _childNodes;
+      public IHasChildNodes => _childNodes.Any();
+    }
+
+This enables the traversal algorithms:
+* Children()
+* Descendants()
+* DescendantsAndSelf()
+
+# IHasParentNode
+
+Implement this interface to tell a traversal algorithm how to ascend in a hierarchy (move in direction of the root node).  
+**Example:**
+
+    public class Node : IHasParentNode<Node> 
+    {
+      private readonly NOde _parent;
+
+      public Node Parent => _parent;
+      public bool IHasParentNode => _parent != null;
+    }
+
+This enables the traversal algorithms:
+* Parent()
+* Ancestors()
+* AncestorsAndSelf()
+
+# IHasDescendantNodes
+
+Implement this interface if descending along the IHasChildNodes interface is too slow in your specific implementation. This might happen if the child nodes have to be retrieved into the memory from a slower storage like a database for example. If your node implementaion provides this interface all descending traversal algorithm favor calling it over IHasChildNodes.  
+**Example**:
+
+    public class Node : IHasChildNodes<Node>, IHasDescendantNodes<Node>
+[
