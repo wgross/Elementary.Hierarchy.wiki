@@ -11,7 +11,7 @@ Implement this interface to tell a traversal algorithm how to descend into a hie
       public IHasChildNodes => _childNodes.Any();
     }
 
-This enables the traversal algorithms:
+IHasChildNodes enables the traversal algorithms:
 * Children()
 * Descendants()
 * DescendantsAndSelf()
@@ -36,10 +36,10 @@ This enables the traversal algorithms:
 
 # IHasDescendantNodes
 
-Implement this interface if descending along the IHasChildNodes interface is too slow in your specific implementation. This might happen if the child nodes have to be retrieved into the memory from a slower storage like a database for example. If your node implementaion provides this interface all descending traversal algorithm favor calling it over IHasChildNodes.  
+Implement this interface if descending along the IHasChildNodes interface is too slow in your specific hierarchy implementation. This might happen if the child nodes have to be retrieved into the memory from a slower storage like a database for example. If your node implementation provides this interface all descending traversal algorithm favor calling it over IHasChildNodes.  
 **Example**:
 
-    public class Node : IHasChildNodes<Node>, IHasDescendantNodes<Node>
+    public class Node : IHasDescendantNodes<Node>
     {
        public IEnumerable<TNode> GetDescendants(bool depthFirst, int maxDepth)
        {
@@ -48,3 +48,9 @@ Implement this interface if descending along the IHasChildNodes interface is too
           return RetrieveNodesFromnStorage(this,depth:maxDepth).Descendants();
        }
     }
+
+IHasDescendantNodes enables the same traversal algorithms as IHasChildNodes but none of the algorithms will call the members of IHasChildNodes.
+* Children()
+* Descendants()
+* DescendantsAndSelf()
+
