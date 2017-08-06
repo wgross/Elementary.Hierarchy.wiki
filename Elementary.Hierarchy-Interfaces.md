@@ -15,15 +15,16 @@ IHasChildNodes enables the traversal algorithms:
 * Children()
 * Descendants()
 * DescendantsAndSelf()
+* Leaves()
 
 # IHasParentNode
 
-Implement this interface to tell a traversal algorithm how to ascend in a hierarchy (move in direction of the root node).  
+Implement this interface to tell a traversal algorithm how to ascend in a hierarchy (move towards the root node).  
 **Example:**
 
     public class Node : IHasParentNode<Node> 
     {
-      private readonly NOde _parent;
+      private readonly Node _parent;
 
       public Node Parent => _parent;
       public bool IHasParentNode => _parent != null;
@@ -45,7 +46,7 @@ Implement this interface if descending along the IHasChildNodes interface is too
        {
           // Retrieve nodes data from storage to memory
           // and traverse them in memory...
-          return RetrieveNodesFromnStorage(this,depth:maxDepth).Descendants();
+          return RetrieveNodesFromStorage(this,depth:maxDepth).Descendants();
        }
     }
 
