@@ -2,7 +2,7 @@
 
 Retrieves the child nodes of a given node.  
 Calling the algorithm is not the same as calling IHasChildNodes.ChildNodes directly.
-First is call IHasChildNodes.HasChildNodes to verify if child nodes exists to and if IHasChildNodes.ChildNodes still returns null it is converted to Enumerable.Empty to reduce the risk to raise NullReferenceExceptions.  
+First is call IHasChildNodes.HasChildNodes to verify if child nodes exists to and if IHasChildNodes.ChildNodes still returns null it is converted to Enumerable.Empty to reduce the risk of raising NullReferenceExceptions.  
 
 **Example with IHasChildNodes implemented:**
 
