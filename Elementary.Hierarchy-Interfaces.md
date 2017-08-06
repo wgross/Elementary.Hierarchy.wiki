@@ -50,8 +50,9 @@ Implement this interface if descending along the IHasChildNodes interface is too
        }
     }
 
-IHasDescendantNodes enables the same traversal algorithms as IHasChildNodes but none of the algorithms will call the members of IHasChildNodes.
+IHasDescendantNodes enables the same traversal algorithms as IHasChildNodes but none of the algorithms traverse by calling IHasChildNodes.ChildNodes.
 * Children()
 * Descendants()
 * DescendantsAndSelf()
+* Leaves()
 
