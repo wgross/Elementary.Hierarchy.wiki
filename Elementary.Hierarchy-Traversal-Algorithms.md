@@ -14,5 +14,22 @@ First is call IHasChildNodes.HasChildNodes to verify if child nodes exists to an
 
     using Elementary.Hierarchy.Generic;  
 
-    Func<string,IEnumerable<string>> getChildNodesOfNode = ...;
-    var children = "node".Children(getChildNodesOfNode); // is never null
+    Func<string,IEnumerable<string>> getChildrenOfNode = ...;
+    var children = "node".Children(getChildrenOfNode); // is never null
+
+# Parent()
+
+Retrieves the parent node of a given node.
+
+**Example with IHasParentNode implemented:**  
+
+    using Elementary.Hierarchy;
+
+    var parent = node.Parent(); // throws InvalidOperationException for root node
+
+**Example with delegate implemented:**  
+
+    using Elementary.Hierarchy.Generic;
+
+    Func<string,string> getParentOfNode = ...
+    var parent = "node".Parent(getParentOfNode);
