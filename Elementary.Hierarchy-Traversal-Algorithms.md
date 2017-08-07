@@ -1,3 +1,20 @@
+# Parent()
+
+Retrieves the parent node of a given node.
+
+**Example with IHasParentNode implemented:**  
+
+    using Elementary.Hierarchy;
+
+    var parent = node.Parent(); // throws InvalidOperationException for root node
+
+**Example with delegate implemented:**  
+
+    using Elementary.Hierarchy.Generic;
+
+    Func<string,string> getParentOfNode = ...
+    var parent = "node".Parent(getParentOfNode);
+
 # Children()
 
 Retrieves the child nodes of a given node.  
@@ -17,19 +34,27 @@ First is call IHasChildNodes.HasChildNodes to verify if child nodes exists to an
     Func<string,IEnumerable<string>> getChildrenOfNode = ...;
     var children = "node".Children(getChildrenOfNode); // is never null
 
-# Parent()
+# Descendants()
 
-Retrieves the parent node of a given node.
+Enumerates all descendant nodes under the start node.  
 
-**Example with IHasParentNode implemented:**  
+## Parameter maxDepth
+
+The maximum depths of the traversal may be restricted. A depths of 1 means only the children of the start node, a depth of 2 retrieves the children and there children and so on. A depth of 0 returns always a empty set of nodes, a depth < 0 is undefined and raises an ArgumentException. The default value for maxDepth is int.MaxValue.
+
+## Parameter depthFirst
+
+The order of the returned node can be changed. By default the hierarchy is enumerated breadth first: at first the nodes of the children level are returned (left to right) afterwards the node of the grand children level and so on. Enabling depth first returns the left child of the star node first afterwards the left grandchild until the most left leaf is reached. Then the traversal continues with the next right sibling of the left leaf.  
+
+**Example with IHasChildNodes implemented:**  
 
     using Elementary.Hierarchy;
 
-    var parent = node.Parent(); // throws InvalidOperationException for root node
+    var descendants = node.Descendants(depthFirst:false, maxDepth:int.MaxValue); // call with the default parameters
 
-**Example with delegate implemented:**  
+**Example with delegate implemented:**
 
     using Elementary.Hierarchy.Generic;
 
-    Func<string,string> getParentOfNode = ...
-    var parent = "node".Parent(getParentOfNode);
+    Func<string,IEnumerable<string>> getChildrenOfNode = ...
+    var descendants  = node.Descendants(getChildrenOfNode, depthFirst:false, maxDepth:int.MaxValue);
