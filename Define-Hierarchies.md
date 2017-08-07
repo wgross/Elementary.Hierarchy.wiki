@@ -1,4 +1,4 @@
-# Two Ways to define Hierarchies
+# Two Ways to Define Hierarchies
 
 To enable the traversal algorithms of Elementary.Hierarchy you have to provide a definition how the hierarchy structure is defined or more specific: How can the algorithm find parent and child nodes of a given node. 
 
