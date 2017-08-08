@@ -56,3 +56,9 @@ IHasDescendantNodes enables the same traversal algorithms as IHasChildNodes but 
 * DescendantsAndSelf()
 * Leaves()
 
+# IHasIdentifiableChildNodes
+
+Implement this interface to enable traversing along a path of node identifiers. The interface enables algorithms like:  
+* DescendantAt()
+* DescendantAtOrDefault()
+* TryGetDescendantAt()
