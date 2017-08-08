@@ -35,6 +35,12 @@ This enables the traversal algorithms:
 * Ancestors()
 * AncestorsAndSelf()
 
+# IHasParentNode and IHasChildNodes
+
+Implementing both interfaces enables sideways traversal algorithms like:
+* PreviousSiblings()
+* NextSiblings()
+
 # IHasDescendantNodes
 
 Implement this interface if descending along the IHasChildNodes interface is too slow in your specific hierarchy implementation. This might happen if the child nodes have to be retrieved into the memory from a slower storage like a database for example. If your node implementation provides this interface all descending traversal algorithm favor calling it over IHasChildNodes.  
