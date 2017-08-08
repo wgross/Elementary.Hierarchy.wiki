@@ -58,3 +58,7 @@ The order of the returned node can be changed. By default the hierarchy is enume
 
     Func<string,IEnumerable<string>> getChildrenOfNode = ...
     var descendants  = node.Descendants(getChildrenOfNode, depthFirst:false, maxDepth:int.MaxValue);
+
+# NextSiblings() and PreviousSiblings()
+
+Enumerates the neighbors of the start node. The order in which the nodes are retured is determnined by the Node implementation and not by the algorithm itself. 
