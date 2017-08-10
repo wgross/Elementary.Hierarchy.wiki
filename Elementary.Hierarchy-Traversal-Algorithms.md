@@ -34,6 +34,10 @@ First is call IHasChildNodes.HasChildNodes to verify if child nodes exists to an
     Func<string,IEnumerable<string>> getChildrenOfNode = ...;
     var children = "node".Children(getChildrenOfNode); // is never null
 
+# NextSiblings() and PreviousSiblings()
+
+Enumerates the neighbors of the start node. The order in which the nodes are retured is determnined by the Node implementation and not by the algorithm itself. 
+
 # Descendants()
 
 Enumerates all descendant nodes under the start node.  
@@ -59,6 +63,6 @@ The order of the returned node can be changed. By default the hierarchy is enume
     Func<string,IEnumerable<string>> getChildrenOfNode = ...
     var descendants  = node.Descendants(getChildrenOfNode, depthFirst:false, maxDepth:int.MaxValue);
 
-# NextSiblings() and PreviousSiblings()
+# DescendantAndSelf()
 
-Enumerates the neighbors of the start node. The order in which the nodes are retured is determnined by the Node implementation and not by the algorithm itself. 
+A variant of Descendants() which returns the start node of the traversal as the first node. It supports the same parameters as Descendants(). A maxDepth of 0 returns the start node only.
