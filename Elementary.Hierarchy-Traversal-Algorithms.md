@@ -36,7 +36,7 @@ First is call IHasChildNodes.HasChildNodes to verify if child nodes exists to an
 
 # NextSiblings() and PreviousSiblings()
 
-Enumerates the neighbors of the start node. The order in which the nodes are retured is determnined by the Node implementation and not by the algorithm itself. 
+Enumerates the neighbors of the start node. The order in which the nodes are returned is determined by the Node implementation and not by the algorithm itself. 
 
 # Descendants()
 
