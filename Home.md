@@ -1,3 +1,3 @@
-Elementary.Hierarchy is a framework which provides basic building blocks for hierarchically organized data structures. While it doesn't contain hierarchical data structures it provides [[interface contracts|Elementary.Hierarchy Interfaces]] and other measures to [[define hierarchies|Define Hierarchies]] and traverse them with the [[provided Traversal algorithms|Elementary.Hierarchy Traversal Algorithms]].
+Elementary.Hierarchy provides basic building blocks for hierarchically organized data structures. While it doesn't contain hierarchical data structures it contains [[interface contracts|Elementary.Hierarchy Interfaces]] and other measures to [[define hierarchies|Define Hierarchies]] and traverse them with the [[provided Traversal algorithms|Elementary.Hierarchy Traversal Algorithms]]. 
 
-It alse implements tools for picking single nodes from a hierarchical data structure using the concept of pathes.
+It also implements tools for [[picking single|Elementary.Hierarchy Path Accessors]] nodes from a hierarchical data structure using the concept of paths.
