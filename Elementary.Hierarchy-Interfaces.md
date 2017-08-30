@@ -88,3 +88,16 @@ The interface enables algorithms like:
 * DescendantAtOrDefault()
 * TryGetDescendantAt()
 * DescendAlongPath()
+
+These algorithms requires as an input a collection of ids (path segments). To help with managing the Elementary.Hierarchy provides a class HierarchyPath.  
+
+**Example:**  
+
+    // create a string path
+    var path = HierarchyPath.Create("a","b","c");
+
+    // parse path from its string representation
+    var path = HierarchyPath.Parse(path: "a/b", separator: "/");
+
+    // provide a root path
+    var path = HierarchyPath.Create<string>();
