@@ -6,6 +6,19 @@ There are two options to to implement path access:
 
 This is the modes obvious was to do this. Elementary provides a class HierarchyPath which contains a collection of path segments. Each path segment is a unique value which is resolved by calling the TryGetChildNode member of the IHasIdentifiableChildNodes interface.  
 
+These algorithms requires as an input a collection of ids (path segments). To hepl working with pathes Elementary.Hierarchy provides a class HierarchyPath 
+
+**Example:**  
+
+    // create a string path
+    var path = HierarchyPath.Create("a","b","c");
+
+    // parse path from its string representation
+    var path = HierarchyPath.Parse(path: "a/b", separator: "/");
+
+    // provide a root path
+    var path = HierarchyPath.Create<string>();
+
 The disadvantage of this solutions is: it is invasive and works only if you control the implementation of the data structures that make up the hierarchy.
 
 **Option 2: Provide a path of selection delegates**  
