@@ -64,7 +64,27 @@ IHasDescendantNodes enables the same traversal algorithms as IHasChildNodes but 
 
 # IHasIdentifiableChildNodes
 
-Implement this interface to enable traversing along a path of node identifiers. The interface enables algorithms like:  
+Implement this interface to enable traversing along a path of node identifiers. 
+
+**Example**:
+
+    public class Node : IHasDescendantNodes<Node>
+    {
+       private readonly Node[] _childNodes;
+       public string Id { get; private set; }
+
+       public (bool,Node) TryGetChildNode(string id)
+       {
+          var child = _childNodes.SingleOrDefault(n => n.Id == id);
+          if(child!= null)
+             return (true,child);
+          return (false,null);
+       }
+    }
+
+The interface enables algorithms like:  
+
 * DescendantAt()
 * DescendantAtOrDefault()
 * TryGetDescendantAt()
+* DescendAlongPath()
