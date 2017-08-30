@@ -2,7 +2,7 @@ To select a node from all the nodes of an hierarchy it has to provide a selectio
 
 There are two options to to implement path access:
 
-**Option 1: Provide a HierarchyPath instance and implement the IHasIdentifiableChildNodes interface**  
+**Option 1: Provide a HierarchyPath instance and [[implement the IHasIdentifiableChildNodes interface|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Interfaces#ihasidentifiablechildnodes]]**  
 
 This is the modes obvious was to do this. Elementary provides a class HierarchyPath which contains a collection of path segments. Each path segment is a unique value which is resolved by calling the TryGetChildNode member of the IHasIdentifiableChildNodes interface.  
 
