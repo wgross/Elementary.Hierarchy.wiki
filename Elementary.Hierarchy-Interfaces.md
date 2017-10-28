@@ -12,10 +12,10 @@ Implement this interface to tell a traversal algorithm how to descend into a hie
     }
 
 IHasChildNodes enables the traversal algorithms:
-* Children()
-* Descendants()
-* DescendantsAndSelf()
-* Leaves()
+* [[Children()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#parent]]
+* [[Descendants()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#descendants]]
+* [[DescendantsAndSelf()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#DescendantsAndSelf]]
+* [[Leaves()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#leaves]]
 
 # IHasParentNode
 
