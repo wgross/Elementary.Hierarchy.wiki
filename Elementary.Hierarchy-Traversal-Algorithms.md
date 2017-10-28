@@ -25,27 +25,6 @@ First is call IHasChildNodes.HasChildNodes to verify if child nodes exists to an
     Func<string,IEnumerable<string>> getChildrenOfNode = ...;
     var children = "node".Children(getChildrenOfNode); // is never null
 
-# Parent()
-
-Retrieves the parent node of a given node.
-
-**Example with IHasParentNode implemented:**  
-
-    using Elementary.Hierarchy;
-
-    var parent = node.Parent(); // throws InvalidOperationException for root node
-
-**Example with delegate implemented:**  
-
-    using Elementary.Hierarchy.Generic;
-
-    Func<string,string> getParentOfNode = ...
-    var parent = "node".Parent(getParentOfNode);
-
-# NextSiblings() and PreviousSiblings()
-
-Enumerates the neighbors of the start node. The order in which the nodes are returned is determined by the Node implementation and not by the algorithm itself. 
-
 # Descendants()
 
 Enumerates all descendant nodes under the start node.  
@@ -78,3 +57,24 @@ A variant of Descendants() which returns the start node of the traversal as the 
 # Leaves()
 
 A variant of DecendantsAndSelf() which returns all descendant nodes which have no child nodes. Leaves supports the parameters 'maxDepth' and 'depthFirst' like DescendantsAndSelf. Specifying a maxDepth doesn't produce logical leaves. If the traversal stops at node of maxDepth level and this node says it has children it is obviously not considered to be a leaf.
+
+# NextSiblings() and PreviousSiblings()
+
+Enumerates the neighbors of the start node. The order in which the nodes are returned is determined by the Node implementation and not by the algorithm itself. 
+
+# Parent()
+
+Retrieves the parent node of a given node.
+
+**Example with IHasParentNode implemented:**  
+
+    using Elementary.Hierarchy;
+
+    var parent = node.Parent(); // throws InvalidOperationException for root node
+
+**Example with delegate implemented:**  
+
+    using Elementary.Hierarchy.Generic;
+
+    Func<string,string> getParentOfNode = ...
+    var parent = "node".Parent(getParentOfNode);
