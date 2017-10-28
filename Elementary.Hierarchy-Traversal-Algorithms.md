@@ -69,4 +69,4 @@ A variant of Descendants() which returns the start node of the traversal as the 
 
 # Leaves()
 
-A Variant of DecendantsAndSelf() which retiurns all descendant nodes which have no child nodes itself. Leaves supports the parameters 'maxDepth' and 'depthFirst' like DescendantsAndSelf.
+A variant of DecendantsAndSelf() which returns all descendant nodes which have no child nodes. Leaves supports the parameters 'maxDepth' and 'depthFirst' like DescendantsAndSelf. Specifying a maxDepth doesn't produce logical leaves. If the traversal stops at node of maxDepth level and this node says it has children it is obviously not considered to be a leaf.
