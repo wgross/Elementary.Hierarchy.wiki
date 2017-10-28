@@ -66,3 +66,7 @@ The order of the returned node can be changed. By default the hierarchy is enume
 # DescendantAndSelf()
 
 A variant of Descendants() which returns the start node of the traversal as the first node. It supports the same parameters as Descendants(). A maxDepth of 0 returns the start node only.
+
+# Leaves()
+
+A Variant of DecendantsAndSelf() which retiurns all descendant nodes which have no child nodes itself. Leaves supports the parameters 'maxDepth' and 'depthFirst' like DescendantsAndSelf.
