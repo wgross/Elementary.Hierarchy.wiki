@@ -12,7 +12,7 @@ Implement this interface to tell a traversal algorithm how to descend into a hie
     }
 
 IHasChildNodes enables the traversal algorithms:
-* [[Children()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#parent]]
+* [[Children()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#children]]
 * [[Descendants()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#descendants]]
 * [[DescendantsAndSelf()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#DescendantsAndSelf]]
 * [[Leaves()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#leaves]]
@@ -30,10 +30,10 @@ Implement this interface to tell a traversal algorithm how to ascend in a hierar
       public bool IHasParentNode => _parent != null;
     }
 
-This enables the traversal algorithms:
-* Parent()
-* Ancestors()
-* AncestorsAndSelf()
+IhasParentNode enables the traversal algorithms:
+* [[Parent()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#parent]]
+* [[Ancestors()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#ancestors]]
+* [[AncestorsAndSelf()|https://github.com/wgross/Elementary.Hierarchy/wiki/Elementary.Hierarchy-Traversal-Algorithms#ancestorsandself]]
 
 # IHasParentNode and IHasChildNodes
 
