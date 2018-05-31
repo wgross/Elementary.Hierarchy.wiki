@@ -1,3 +1,3 @@
-Elementary.Hierarchy provides basic building blocks for hierarchically organized data structures. While it doesn't contain hierarchical data structures it contains [[interface contracts|Elementary.Hierarchy Interfaces]] and other measures to [[define hierarchies|Define Hierarchies]] and traverse them with the [[provided traversal algorithms|Elementary.Hierarchy Traversal Algorithms]]. 
+Elementary.Hierarchy provides basic building blocks for hierarchically organized data structures. While it doesn't contain hierarchical data structures it contains [[interface contracts|Elementary.Hierarchy Interfaces]] and other measures to [[define hierarchies|How to Define Hierarchies]] and traverse them with the [[provided traversal algorithms|Elementary.Hierarchy Traversal Algorithms]]. 
 
 It also implements [[picking single nodes|Elementary.Hierarchy Path Accessors]] from a hierarchical data structure using paths.
