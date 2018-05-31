@@ -1,6 +1,8 @@
+Traversal algorithms of Elementary.Hierarchy might be enabled by implementing the following interface contracts.
+
 # IHasChildNodes
 
-Implement this interface to tell a traversal algorithm how to descend into a hierarchy (move away from the root node).  
+Implement this interface to tell a traversal algorithm how to descend to a nodes children (move away from the root node).  
 **Example:**
 
     public class Node : IHasChildNodes<Node>
@@ -37,13 +39,16 @@ IhasParentNode enables the traversal algorithms:
 
 # IHasParentNode and IHasChildNodes
 
-Implementing both interfaces enables sideways traversal algorithms like:
+Implementing both interfaces enables traversal algorithms which move sidways through a hierarchy:
+
 * PreviousSiblings()
 * NextSiblings()
 
 # IHasDescendantNodes
 
-Implement this interface if descending along the IHasChildNodes interface is too slow in your specific hierarchy implementation. This might happen if the child nodes have to be retrieved into the memory from a slower storage like a database for example. If your node implementation provides this interface all descending traversal algorithm favor calling it over IHasChildNodes.  
+Implement this interface if descending using the IHasChildNodes interface is too slow in your specific hierarchy implementation. This might happen if the child nodes have to be retrieved into the memory from a slower storage like a database for example. If your node implementation provides this interface all descending traversal algorithm favor if it 
+over IHasChildNodes.  
+
 **Example**:
 
     public class Node : IHasDescendantNodes<Node>
@@ -56,7 +61,7 @@ Implement this interface if descending along the IHasChildNodes interface is too
        }
     }
 
-IHasDescendantNodes enables the same traversal algorithms as IHasChildNodes but none of the algorithms traverse by calling IHasChildNodes.ChildNodes.
+IHasDescendantNodes enables the same traversal algorithms as IHasChildNodes but none of the algorithms will traverse by calling IHasChildNodes.ChildNodes.
 * Children()
 * Descendants()
 * DescendantsAndSelf()
@@ -64,7 +69,7 @@ IHasDescendantNodes enables the same traversal algorithms as IHasChildNodes but 
 
 # IHasIdentifiableChildNodes
 
-Implement this interface to enable traversing along a path of node identifiers. 
+Implement this interface to enable traversing along a path composed node identifiers.
 
 **Example**:
 
